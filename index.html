@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFCO Şubat 2027 özel alanlar</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<script>
+/* =====================================================================
+   VERİ — sonradan buradan güncellenir.
+   specialAreasData: her özel alan bir kayıt.
+     no, ad, salon, en, boy, m2, aciklama, uyarilar, foySayfa (alan föyleri PDF'indeki sayfa) ...
+     plandakiYeri: planda alanın hücreleri (X, Y = sol üst, w × h; 1 hücre = 1 m).
+   siteAyarlari: tarihler, teklif e-postaları, soru için iletişim, İFM kuralı, dosyalar,
+     guncellemeler: [{ tarih: "17.12.2026", not: "..." }] — en yeni en üste eklenir.
+   ===================================================================== */
+const specialAreasData = [
+  {
+    id: "oa-01",
+    no: "ÖA-01",
+    ad: "CAFE",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "2. Salon",
+    konumHucre: "BH188",
+    en: 16,
+    boy: 10,
+    parcalar: "",
+    m2: 160,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "1 kolon, 1 yangın dolabı, 2 menfez",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: ["Alanın içinde kalan kolon, yangın dolabı veya menfez tasarıma dahil edilmeli; dolap ve menfez önü açık kalmalı."],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 4,
+    kesitResmi: "img/kesit/oa-01.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-05.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.5"}],
+    plandakiYeri: [{"X":58,"Y":186,"w":16,"h":10}]
+  },
+  {
+    id: "oa-02",
+    no: "ÖA-02",
+    ad: "PHOTOBOOTH ALANI",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "2. Salon",
+    konumHucre: "AH209",
+    en: null,
+    boy: null,
+    parcalar: "BALON 6×7 m; GÖRSEL BASKI 5×1 m; PHOTOBOOTH 19×6 m",
+    m2: 161,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "kolon, menfez, duvar",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 5,
+    kesitResmi: "img/kesit/oa-02.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-04.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.4"}],
+    plandakiYeri: [{"X":32,"Y":207,"w":6,"h":7},{"X":38,"Y":214,"w":5,"h":1},{"X":43,"Y":214,"w":19,"h":6}]
+  },
+  {
+    id: "grup-denim",
+    no: "",
+    ad: "DENİM ALANI",
+    tip: "baslik",
+    anaBaslik: "DENİM ALANI",
+    salon: "4. Salon",
+    konumHucre: "",
+    en: null,
+    boy: null,
+    parcalar: "ÖA-05 DENIM STREET: 2×14 m; ÖA-08 DENIM DUVARI: 13×3 m; ÖA-09 ATELIER LIVE: 18×3 m; ÖA-10 DENIM CAFE: 20×3 m",
+    m2: 181,
+    olcuNotu: "",
+    aciklama: "Bu ana başlık altında 4 alan var; her biri ayrı teklif kalemidir.",
+    altyapiIcinde: "salon geçişi (4 m²)",
+    altyapiCevresi: "salon geçişi",
+    bitisikStantlar: "",
+    uyarilar: ["Alan, salon geçişinin üstüne çizilmiştir. Kullanım izni: belirlenecek."],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 6,
+    kesitResmi: "img/kesit/grup-denim.jpg",
+    konseptResimleri: [{"resim":"img/konsept/d-02.jpg","ad":"IFCO Denim Alanı – Street Edit (Revize 03.12.2026), s.2"},{"resim":"img/konsept/d-03.jpg","ad":"IFCO Denim Alanı – Street Edit (Revize 03.12.2026), s.3"}],
+    plandakiYeri: []
+  },
+  {
+    id: "oa-05",
+    no: "ÖA-05",
+    ad: "DENIM STREET",
+    tip: "alan",
+    anaBaslik: "DENİM ALANI",
+    salon: "4. Salon",
+    konumHucre: "BZ89",
+    en: 2,
+    boy: 14,
+    parcalar: "",
+    m2: 28,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "salon geçişi (4 m²)",
+    altyapiCevresi: "salon geçişi",
+    bitisikStantlar: "",
+    uyarilar: ["Alan, salon geçişinin üstüne çizilmiştir. Kullanım izni: belirlenecek."],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 7,
+    kesitResmi: "img/kesit/oa-05.jpg",
+    konseptResimleri: [{"resim":"img/konsept/d-02.jpg","ad":"IFCO Denim Alanı – Street Edit (Revize 03.12.2026), s.2"}],
+    plandakiYeri: [{"X":76,"Y":87,"w":2,"h":14}]
+  },
+  {
+    id: "oa-08",
+    no: "ÖA-08",
+    ad: "DENIM DUVARI",
+    tip: "alan",
+    anaBaslik: "DENİM ALANI",
+    salon: "4. Salon",
+    konumHucre: "CG98",
+    en: 13,
+    boy: 3,
+    parcalar: "",
+    m2: 39,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 8,
+    kesitResmi: "img/kesit/oa-08.jpg",
+    konseptResimleri: [{"resim":"img/konsept/d-04.jpg","ad":"IFCO Denim Alanı – Street Edit (Revize 03.12.2026), s.4"}],
+    plandakiYeri: [{"X":83,"Y":96,"w":13,"h":3}]
+  },
+  {
+    id: "oa-09",
+    no: "ÖA-09",
+    ad: "ATELIER LIVE",
+    tip: "alan",
+    anaBaslik: "DENİM ALANI",
+    salon: "4. Salon",
+    konumHucre: "CX98",
+    en: 18,
+    boy: 3,
+    parcalar: "",
+    m2: 54,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 9,
+    kesitResmi: "img/kesit/oa-09.jpg",
+    konseptResimleri: [{"resim":"img/konsept/d-06.jpg","ad":"IFCO Denim Alanı – Street Edit (Revize 03.12.2026), s.6"},{"resim":"img/konsept/d-07.jpg","ad":"IFCO Denim Alanı – Street Edit (Revize 03.12.2026), s.7"}],
+    plandakiYeri: [{"X":100,"Y":96,"w":18,"h":3}]
+  },
+  {
+    id: "oa-10",
+    no: "ÖA-10",
+    ad: "DENIM CAFE",
+    tip: "alan",
+    anaBaslik: "DENİM ALANI",
+    salon: "4. Salon",
+    konumHucre: "DT98",
+    en: 20,
+    boy: 3,
+    parcalar: "",
+    m2: 60,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 10,
+    kesitResmi: "img/kesit/oa-10.jpg",
+    konseptResimleri: [{"resim":"img/konsept/d-05.jpg","ad":"IFCO Denim Alanı – Street Edit (Revize 03.12.2026), s.5"}],
+    plandakiYeri: [{"X":122,"Y":96,"w":20,"h":3}]
+  },
+  {
+    id: "grup-cocuk",
+    no: "",
+    ad: "ÇOCUK GİYİM ALANI",
+    tip: "baslik",
+    anaBaslik: "ÇOCUK GİYİM ALANI",
+    salon: "4. Salon",
+    konumHucre: "",
+    en: null,
+    boy: null,
+    parcalar: "ÖA-06 ÇOCUK TREND ALANI: 13×3 m; ÖA-07 ÇOCUK TREND ALANI: 13×3 m",
+    m2: 78,
+    olcuNotu: "",
+    aciklama: "Bu ana başlık altında 2 alan var; her biri ayrı teklif kalemidir.",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 11,
+    kesitResmi: "img/kesit/grup-cocuk.jpg",
+    konseptResimleri: [],
+    plandakiYeri: []
+  },
+  {
+    id: "oa-06",
+    no: "ÖA-06",
+    ad: "ÇOCUK TREND ALANI",
+    tip: "alan",
+    anaBaslik: "ÇOCUK GİYİM ALANI",
+    salon: "4. Salon",
+    konumHucre: "AR98",
+    en: 13,
+    boy: 3,
+    parcalar: "",
+    m2: 39,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 12,
+    kesitResmi: "img/kesit/oa-06.jpg",
+    konseptResimleri: [],
+    plandakiYeri: [{"X":42,"Y":96,"w":13,"h":3}]
+  },
+  {
+    id: "oa-07",
+    no: "ÖA-07",
+    ad: "ÇOCUK TREND ALANI",
+    tip: "alan",
+    anaBaslik: "ÇOCUK GİYİM ALANI",
+    salon: "4. Salon",
+    konumHucre: "BK98",
+    en: 13,
+    boy: 3,
+    parcalar: "",
+    m2: 39,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 13,
+    kesitResmi: "img/kesit/oa-07.jpg",
+    konseptResimleri: [],
+    plandakiYeri: [{"X":61,"Y":96,"w":13,"h":3}]
+  },
+  {
+    id: "oa-11",
+    no: "ÖA-11",
+    ad: "WORKSHOP ALANI",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "4. Salon",
+    konumHucre: "FT98",
+    en: 3,
+    boy: 16,
+    parcalar: "",
+    m2: 48,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "duvar",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 14,
+    kesitResmi: "img/kesit/oa-11.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-16.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.16"}],
+    plandakiYeri: [{"X":174,"Y":96,"w":3,"h":16}]
+  },
+  {
+    id: "oa-12",
+    no: "ÖA-12",
+    ad: "CAFE + TREND ALANI",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "4. Salon",
+    konumHucre: "CC115",
+    en: 21,
+    boy: 14,
+    parcalar: "",
+    m2: 294,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "1 kolon, 1 yangın dolabı, 2 menfez",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: ["Alanın içinde kalan kolon, yangın dolabı veya menfez tasarıma dahil edilmeli; dolap ve menfez önü açık kalmalı."],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 15,
+    kesitResmi: "img/kesit/oa-12.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-12.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.12"}],
+    plandakiYeri: [{"X":79,"Y":113,"w":21,"h":14}]
+  },
+  {
+    id: "oa-13",
+    no: "ÖA-13",
+    ad: "MİNİ KADIN TREND ALANI",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "2. Salon",
+    konumHucre: "FB189",
+    en: 3,
+    boy: 3,
+    parcalar: "",
+    m2: 9,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 16,
+    kesitResmi: "img/kesit/oa-13.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-12.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.12"}],
+    plandakiYeri: [{"X":156,"Y":187,"w":3,"h":3}]
+  },
+  {
+    id: "oa-14",
+    no: "ÖA-14",
+    ad: "PARFÜM WORKSHOP",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "4. Salon",
+    konumHucre: "FT132",
+    en: 3,
+    boy: 16,
+    parcalar: "",
+    m2: 48,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "duvar, sarı geçiş alanı",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 17,
+    kesitResmi: "img/kesit/oa-14.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-16.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.16"}],
+    plandakiYeri: [{"X":174,"Y":130,"w":3,"h":16}]
+  },
+  {
+    id: "oa-15",
+    no: "ÖA-15",
+    ad: "DEFİLE ALANI",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "5. Salon",
+    konumHucre: "MB156",
+    en: 22,
+    boy: 67,
+    parcalar: "",
+    m2: 1474,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "duvar (6 m²)",
+    altyapiCevresi: "3 yangın dolabı, duvar",
+    bitisikStantlar: "",
+    uyarilar: ["Alanın kenarı plandaki duvar çizgisine biniyor; uygulama ölçüsü yerinde kontrol edilmeli."],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 18,
+    kesitResmi: "img/kesit/oa-15.jpg",
+    konseptResimleri: [],
+    plandakiYeri: [{"X":338,"Y":154,"w":22,"h":67}]
+  },
+  {
+    id: "oa-16",
+    no: "ÖA-16",
+    ad: "CAFE TREND ALANI",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "6. Salon",
+    konumHucre: "LK140",
+    en: 7,
+    boy: 14,
+    parcalar: "",
+    m2: 98,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "duvar",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 19,
+    kesitResmi: "img/kesit/oa-16.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-12.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.12"}],
+    plandakiYeri: [{"X":321,"Y":138,"w":7,"h":14}]
+  },
+  {
+    id: "oa-17",
+    no: "ÖA-17",
+    ad: "VIP LOUNGE",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "8. Salon",
+    konumHucre: "BP20",
+    en: 8,
+    boy: 25,
+    parcalar: "",
+    m2: 200,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "duvar",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 20,
+    kesitResmi: "img/kesit/oa-17.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-11.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.11"}],
+    plandakiYeri: [{"X":66,"Y":18,"w":8,"h":25}]
+  },
+  {
+    id: "oa-18",
+    no: "ÖA-18",
+    ad: "B2B",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "8. Salon",
+    konumHucre: "BX20",
+    en: 14,
+    boy: 5,
+    parcalar: "",
+    m2: 70,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "duvar (10 m²)",
+    altyapiCevresi: "duvar",
+    bitisikStantlar: "",
+    uyarilar: ["Alanın kenarı plandaki duvar çizgisine biniyor; uygulama ölçüsü yerinde kontrol edilmeli."],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 21,
+    kesitResmi: "img/kesit/oa-18.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-13.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.13"}],
+    plandakiYeri: [{"X":74,"Y":18,"w":14,"h":5}]
+  },
+  {
+    id: "oa-19",
+    no: "ÖA-19",
+    ad: "WORKSTATION",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "8. Salon",
+    konumHucre: "FT29",
+    en: 2,
+    boy: 16,
+    parcalar: "",
+    m2: 32,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "sarı geçiş alanı (16 m²)",
+    altyapiCevresi: "duvar, sarı geçiş alanı",
+    bitisikStantlar: "",
+    uyarilar: ["Alan, plandaki sarı geçiş alanının (yapı kurulamaz) üstüne çizilmiştir. Kullanım izni: belirlenecek."],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 22,
+    kesitResmi: "img/kesit/oa-19.jpg",
+    konseptResimleri: [],
+    plandakiYeri: [{"X":174,"Y":27,"w":2,"h":16}]
+  },
+  {
+    id: "oa-20",
+    no: "ÖA-20",
+    ad: "TREND AREA / İDMİB",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "8. Salon",
+    konumHucre: "CB45",
+    en: 7,
+    boy: 16,
+    parcalar: "",
+    m2: 112,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 23,
+    kesitResmi: "img/kesit/oa-20.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-12.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.12"}],
+    plandakiYeri: [{"X":78,"Y":43,"w":7,"h":16}]
+  },
+  {
+    id: "oa-21",
+    no: "ÖA-21",
+    ad: "CAFE",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "8. Salon",
+    konumHucre: "DL45",
+    en: 8,
+    boy: 16,
+    parcalar: "",
+    m2: 128,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 24,
+    kesitResmi: "img/kesit/oa-21.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-05.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.5"}],
+    plandakiYeri: [{"X":114,"Y":43,"w":8,"h":16}]
+  },
+  {
+    id: "oa-22",
+    no: "ÖA-22",
+    ad: "THE CORE İSTANBUL ALANI",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "8. Salon",
+    konumHucre: "EQ45",
+    en: 7,
+    boy: 16,
+    parcalar: "",
+    m2: 112,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 25,
+    kesitResmi: "img/kesit/oa-22.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-08.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.8"},{"resim":"img/konsept/a-09.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.9"}],
+    plandakiYeri: [{"X":145,"Y":43,"w":7,"h":16}]
+  },
+  {
+    id: "oa-23",
+    no: "ÖA-23",
+    ad: "WORKSTATION",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "8. Salon",
+    konumHucre: "FT59",
+    en: 2,
+    boy: 16,
+    parcalar: "",
+    m2: 32,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "sarı geçiş alanı (16 m²)",
+    altyapiCevresi: "duvar, sarı geçiş alanı",
+    bitisikStantlar: "",
+    uyarilar: ["Alan, plandaki sarı geçiş alanının (yapı kurulamaz) üstüne çizilmiştir. Kullanım izni: belirlenecek."],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 26,
+    kesitResmi: "img/kesit/oa-23.jpg",
+    konseptResimleri: [],
+    plandakiYeri: [{"X":174,"Y":57,"w":2,"h":16}]
+  },
+  {
+    id: "oa-27",
+    no: "ÖA-27",
+    ad: "KOZA ALANI",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "Fuaye (salon dışı)",
+    konumHucre: "GT60",
+    en: 4,
+    boy: 54,
+    parcalar: "",
+    m2: 216,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "duvar",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 27,
+    kesitResmi: "img/kesit/oa-27.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-15.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.15"}],
+    plandakiYeri: [{"X":200,"Y":58,"w":4,"h":54}]
+  },
+  {
+    id: "oa-29",
+    no: "ÖA-29",
+    ad: "TÜNEL",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "Fuaye (salon dışı)",
+    konumHucre: "GA209",
+    en: 3,
+    boy: 7,
+    parcalar: "",
+    m2: 21,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "",
+    altyapiCevresi: "duvar",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 28,
+    kesitResmi: "img/kesit/oa-29.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-06.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.6"}],
+    plandakiYeri: [{"X":181,"Y":207,"w":3,"h":7}]
+  },
+  {
+    id: "oa-33",
+    no: "ÖA-33",
+    ad: "WELCOMING",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "Fuaye (salon dışı)",
+    konumHucre: "GK185",
+    en: 11,
+    boy: 9,
+    parcalar: "",
+    m2: 99,
+    olcuNotu: "",
+    aciklama: "",
+    altyapiIcinde: "duvar (1 m²)",
+    altyapiCevresi: "duvar",
+    bitisikStantlar: "",
+    uyarilar: ["Alanın kenarı plandaki duvar çizgisine biniyor; uygulama ölçüsü yerinde kontrol edilmeli."],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 29,
+    kesitResmi: "img/kesit/oa-33.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-14.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.14"}],
+    plandakiYeri: [{"X":191,"Y":183,"w":11,"h":9}]
+  },
+  {
+    id: "oa-34",
+    no: "ÖA-34",
+    ad: "ARKA KAPI GİRİŞ BANKOSU",
+    tip: "alan",
+    anaBaslik: "",
+    salon: "Fuaye (salon dışı)",
+    konumHucre: "GM30",
+    en: null,
+    boy: null,
+    parcalar: "parça 1×10 m; parça 6×10 m; parça 1×10 m",
+    m2: 80,
+    olcuNotu: "",
+    aciklama: "7-8 ana giriş kapısında karşılıklı duran 2'li banko seti.",
+    altyapiIcinde: "",
+    altyapiCevresi: "duvar",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "",
+    foySayfa: 30,
+    kesitResmi: "img/kesit/oa-34.jpg",
+    konseptResimleri: [{"resim":"img/konsept/a-07.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.7"}],
+    plandakiYeri: [{"X":194,"Y":28,"w":6,"h":10},{"X":193,"Y":28,"w":1,"h":10},{"X":200,"Y":28,"w":1,"h":10}]
+  },
+  {
+    id: "oa-30",
+    no: "ÖA-30",
+    ad: "Ayaklı yönlendirmeler (6 adet)",
+    tip: "yersiz",
+    anaBaslik: "",
+    salon: "Salon önleri (her salonun önünde 1 adet)",
+    konumHucre: "",
+    en: null,
+    boy: null,
+    parcalar: "",
+    m2: null,
+    olcuNotu: "Ölçü belirlenecek · 6 adet",
+    aciklama: "6 adet: her salonun önünde 1 adet.",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "Plana yerleştirilerek gösterilemiyor",
+    foySayfa: 31,
+    kesitResmi: "",
+    konseptResimleri: [{"resim":"img/konsept/a-02.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.2"}],
+    plandakiYeri: []
+  },
+  {
+    id: "oa-31",
+    no: "ÖA-31",
+    ad: "Hangingler",
+    tip: "yersiz",
+    anaBaslik: "",
+    salon: "Salon koridorları, hol geçişleri",
+    konumHucre: "",
+    en: null,
+    boy: null,
+    parcalar: "",
+    m2: null,
+    olcuNotu: "1,5 × 3 m · 45-50 adet",
+    aciklama: "1,5 × 3 m boyutunda, 45-50 adet, çift taraflı blackout, tavana asılan bayrak.",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "Plana yerleştirilerek gösterilemiyor",
+    foySayfa: 32,
+    kesitResmi: "",
+    konseptResimleri: [{"resim":"img/konsept/a-03.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.3"}],
+    plandakiYeri: []
+  },
+  {
+    id: "oa-32",
+    no: "ÖA-32",
+    ad: "Relaxing area",
+    tip: "yersiz",
+    anaBaslik: "",
+    salon: "8. Salon (kolon çevresi)",
+    konumHucre: "",
+    en: null,
+    boy: null,
+    parcalar: "",
+    m2: null,
+    olcuNotu: "İhtiyaca göre",
+    aciklama: "İhtiyaç halinde alanda ilgili yere, ihtiyaç olan ölçülerde kurulabilir.",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: false,
+    durum: "Plana yerleştirilerek gösterilemiyor",
+    foySayfa: 33,
+    kesitResmi: "",
+    konseptResimleri: [{"resim":"img/konsept/a-10.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.10"}],
+    plandakiYeri: []
+  },
+  {
+    id: "oa-37",
+    no: "ÖA-37",
+    ad: "Halı tasarımı fuaye",
+    tip: "yersiz",
+    anaBaslik: "",
+    salon: "Fuaye",
+    konumHucre: "",
+    en: null,
+    boy: null,
+    parcalar: "",
+    m2: null,
+    olcuNotu: "Teklif kapsamı dışında",
+    aciklama: "Halı tedarikçisi firmanın işidir. Konsept bütünlüğünü göstermek adına sunuma eklenmiştir.",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
+    bitisikStantlar: "",
+    uyarilar: [],
+    teklifKapsamiDisi: true,
+    durum: "Plana yerleştirilerek gösterilemiyor",
+    foySayfa: 34,
+    kesitResmi: "",
+    konseptResimleri: [{"resim":"img/konsept/a-03.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.3"}],
+    plandakiYeri: []
+  }
+];
+const siteAyarlari = {"planGenislik":387,"planYukseklik":231,"dosyalar":[{"src":"dosyalar/01-ozel-alanlar-teklif-formu.xlsx","ad":"Teklif formu","not":"Fiyatlar bu forma yazılır · Excel","boyut":"18 KB"},{"src":"dosyalar/02-ozel-alan-foyleri.pdf","ad":"Alan föyleri","not":"Plan kesiti, ölçü ve altyapı · PDF","boyut":"8,4 MB"},{"src":"dosyalar/03-ifco-alan-yerlesimi-revize-08-12-2026.pdf","ad":"İFCO Alan Yerleşimi – Revize 08.12.2026","not":"Konsept görselleri · PDF","boyut":"6,4 MB"},{"src":"dosyalar/04-ifco-denim-alani-street-edit-revize-03-12-2026.pdf","ad":"IFCO Denim Alanı – Street Edit","not":"Denim konsepti · PDF","boyut":"4,0 MB"},{"src":"dosyalar/05-ifco-2027-subat-ortak-plan.xlsx","ad":"IFCO 2027 Şubat ortak plan","not":"1 hücre = 1 m · Excel","boyut":"322 KB"},{"src":"dosyalar/06-ifm-teknik-cizim-2026-12-14.dxf","ad":"İFM teknik çizimi","not":"14.12.2026 · DXF","boyut":"416 KB"}],"tumDosyalar":{"src":"dosyalar/ifco-2027-subat-ozel-alanlar-teklif-paketi.zip","boyut":"15,8 MB"},"foyDosyasi":"dosyalar/02-ozel-alan-foyleri.pdf","kural":"Kurulum, söküm ve alan kullanımında İFM (İstanbul Fuar Merkezi) kuralları geçerlidir. Bu kuralları öğrenmek ve uymak tedarikçinin sorumluluğundadır.","tarihler":[{"ad":"Fuar","deger":"3-6 Şubat 2027"},{"ad":"Kurulum için alana giriş","deger":"30 veya 31 Ocak 2027"},{"ad":"Söküm","deger":"Belirlenecek"},{"ad":"Son teklif tarihi","deger":"Belirlenecek"}],"teklifEposta":["fatih.cersel@itkib.org.tr","emirhan.yuksel@itkib.org.tr"],"soruKisi":"Fatih Cersel","soruTelefon":"0554 147 19 73","guncellemeler":[{"tarih":"15.12.2026","not":"İlk yayın."}]};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light;
+--bg:light-dark(#f4f3f0,#131416);--yuz:light-dark(#ffffff,#1c1d21);--ink:light-dark(#232428,#eceae6);--ink2:light-dark(#5d5f66,#a7a8ae);--cizgi:light-dark(#e2e0db,#2d2f34);
+--vurgu:#c8102e;--koyu:#232428;
+--k-alan:#dccbf0;--k-taslak:#f4deb4;
+--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px}
+.ic{max-width:1240px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.4vw,52px)}
+.ust{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
+.ust .ic{display:flex;align-items:center;gap:20px;min-height:60px}
+.marka{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap}
+.marka i{font-style:italic;color:var(--ink2)}
+.ust nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.ust nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;transition:background .2s}
+.ust nav a:hover{background:var(--yuz)}
+.listeBtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--koyu);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.listeBtn:hover{transform:translateY(-1px)}
+.listeBtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:#fff;color:var(--koyu);font-size:13px}
+.giris{padding-block:clamp(32px,5vw,72px) clamp(28px,4vw,48px)}
+.org{font-size:14px;font-weight:600;color:var(--ink2)}
+.giris h1{font-size:clamp(46px,7vw,92px);max-width:18ch;margin-top:14px}
+.giris h1 em{color:var(--ink2)}
+.giris p{max-width:62ch;font-size:18px;color:var(--ink2);margin:20px 0 0}
+.serit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr);border-block:1px solid var(--ink);margin-top:clamp(32px,5vw,56px)}
+.serit>div{padding:20px 20px 22px 0}
+.serit>div+div{padding-left:20px;border-left:1px solid var(--cizgi)}
+.serit .s{font-family:var(--serif);font-size:clamp(40px,5vw,64px);line-height:1}
+.serit .e{font-size:14px;color:var(--ink2);margin-top:6px}
+.dagilim{display:grid;gap:8px;margin-top:12px}
+.dagilim div{display:grid;grid-template-columns:64px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:13px}
+.dagilim i{display:block;height:8px;border-radius:4px;background:var(--ink);transform-origin:left;animation:bar .9s cubic-bezier(.2,.7,.2,1) both}
+.dagilim span:last-child{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+@keyframes bar{from{transform:scaleX(0)}}
+@media(max-width:900px){.serit{grid-template-columns:repeat(3,minmax(0,1fr))}.serit>div:last-child{grid-column:1/-1;padding-left:0;border-left:0;border-top:1px solid var(--cizgi)}.serit .s{font-size:clamp(32px,9vw,56px)}.serit>div{padding-right:10px}.serit>div+div{padding-left:12px}}
+.bar{position:sticky;top:60px;z-index:25;background:var(--bg);border-bottom:1px solid var(--cizgi)}
+.bar .ic{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+.ara{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--yuz);border:1px solid var(--cizgi);border-radius:999px;padding:0 6px 0 16px;min-height:46px}
+.ara input{flex:1;border:0;background:none;font-size:16px;min-height:44px;outline:none}
+.ara:focus-within{border-color:var(--ink)}
+.ara button{border:0;background:none;min-width:36px;min-height:36px;border-radius:50%;cursor:pointer;color:var(--ink2)}
+select.sec{min-height:46px;border-radius:999px;border:1px solid var(--cizgi);background:var(--yuz);padding:0 14px;font-size:16px}
+.cipler{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;padding-bottom:2px}
+.cip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--cizgi);background:var(--yuz);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s}
+.cip i{width:10px;height:10px;border-radius:50%;background:var(--kc,var(--ink2))}
+.cip[aria-pressed=true]{background:var(--koyu);color:#fff;border-color:var(--koyu)}
+.sonuc{font-size:14px;color:var(--ink2);white-space:nowrap}
+section{padding-block:clamp(40px,6vw,80px)}
+.bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:22px}
+.bas p{margin:8px 0 0;color:var(--ink2);max-width:60ch}
+.harita{position:relative;height:clamp(320px,64vh,720px);background:var(--yuz);border:1px solid var(--cizgi);border-radius:18px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.harita.tut{cursor:grabbing}
+.hIc{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.hIc.yumusak{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.hIc img{width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.hs{position:absolute;padding:0;border:2px solid color-mix(in srgb,var(--kc) 55%,#232428);background:color-mix(in srgb,var(--kc) 55%,transparent);cursor:pointer;border-radius:2px;transition:background .2s,opacity .2s,box-shadow .2s}
+.hs:hover,.hs:focus-visible,.hs.on{background:var(--kc);box-shadow:0 0 0 3px var(--vurgu)}
+.hs.soluk{opacity:.12;pointer-events:none}
+.hs.parla{animation:parla 1.2s ease-in-out 3}
+@keyframes parla{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--vurgu) 45%,transparent)}}
+.hKont{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:2}
+.hKont button{width:44px;height:44px;border-radius:12px;border:1px solid var(--cizgi);background:var(--yuz);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0 / .08)}
+.ipucu{position:absolute;z-index:3;pointer-events:none;background:var(--koyu);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));display:none}
+.hNot{font-size:13px;color:var(--ink2);margin:10px 0 0}
+.lejant{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px}
+.lejant span{display:inline-flex;align-items:center;gap:6px}.lejant i{width:12px;height:12px;border-radius:3px;background:var(--kc)}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.kart{display:flex;flex-direction:column;background:var(--yuz);border:1px solid var(--cizgi);border-radius:18px;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.kart:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgb(0 0 0 / .25)}
+.kart .g{position:relative;aspect-ratio:4/3;background:var(--kc);overflow:hidden;cursor:pointer;border:0;padding:0;width:100%}
+.kart .g img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.kart:hover .g img{transform:scale(1.04)}
+.kart .g .no{position:absolute;left:12px;top:12px;background:var(--yuz);color:var(--ink);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.kart .y{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.etiket{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--kc);color:#232428;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.kart h3{font-size:28px;cursor:pointer}
+.kart .m{font-size:14px;color:var(--ink2)}
+.kart .a{font-size:14.5px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ornek{font-size:12px;color:var(--ink2);font-style:italic}
+.dugmeler{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--cizgi);background:var(--yuz);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,transform .15s}
+.btn:hover{border-color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn.d{background:var(--koyu);border-color:var(--koyu);color:#fff}
+.btn[aria-pressed=true]{background:var(--koyu);border-color:var(--koyu);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:18px;height:18px}
+.grupKutu{--kc:var(--k-alan);grid-column:1/-1;background:color-mix(in srgb,var(--k-alan) 30%,var(--bg));border:1px solid color-mix(in srgb,var(--k-alan) 80%,var(--cizgi));border-radius:24px;padding:clamp(14px,2.4vw,24px)}
+.grupKutu .kartlar{margin-top:16px}
+.ayrac{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-top:1px solid var(--ink);padding-top:16px;margin-top:12px}
+.ayrac h3{font-size:32px}.ayrac .m{color:var(--ink2);font-size:14px}
+.grupBas{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.grupBas .etiket{align-self:center}
+.grupBas h3{font-size:32px}
+.grupBas button{border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;color:var(--ink2);font-size:14px;min-height:32px}
+.bos{grid-column:1/-1;padding:40px;text-align:center;color:var(--ink2);border:1px dashed var(--cizgi);border-radius:18px}
+.koyuBant{background:var(--koyu);color:#f1efea}
+.koyuBant .bas p{color:#bdbcc2}
+.adimlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #4a4b52}
+.adimlar div{padding:22px 24px 6px 0}
+.adimlar div+div{padding-left:24px;border-left:1px solid #4a4b52}
+.adimlar b{font-family:var(--serif);font-size:44px;font-weight:400;display:block;line-height:1}
+.adimlar h3{font-family:var(--sans);font-size:18px;font-weight:600;margin:10px 0 6px}
+.adimlar p{margin:0;color:#cfced3;font-size:15px}
+@media(max-width:760px){.adimlar{grid-template-columns:minmax(0,1fr)}.adimlar div+div{padding-left:0;border-left:0;border-top:1px solid #4a4b52}}
+.ikili{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:860px){.ikili{grid-template-columns:minmax(0,1fr)}}
+.kurallar{margin:0;padding:0;list-style:none;counter-reset:k}
+.kurallar li{padding:14px 0;border-bottom:1px solid var(--cizgi);font-size:15.5px}
+.kurallar li b{font-weight:600}
+.taslak{display:inline-block;background:var(--k-taslak);color:#232428;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;font-family:var(--sans)}
+.dosyalar{margin:0;padding:0;list-style:none}
+.dosyalar a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 4px;border-bottom:1px solid var(--cizgi);text-decoration:none;transition:background .2s,padding .2s}
+.dosyalar a:hover{background:var(--yuz);padding-inline:12px}
+.dosyalar b{font-weight:600}.dosyalar small{grid-column:1;color:var(--ink2);font-size:13.5px}.dosyalar span{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;color:var(--ink2);white-space:nowrap}
+footer{border-top:1px solid var(--cizgi);padding-block:28px 100px;font-size:14px;color:var(--ink2)}
+dialog{border:0;padding:0;color:var(--ink);background:var(--yuz)}
+dialog::backdrop{background:rgb(20 20 24 / .45);backdrop-filter:blur(2px)}
+dialog.yan{margin:0 0 0 auto;width:min(640px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;overflow-y:auto;overflow-x:hidden}
+dialog.yan[open]{animation:sag .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes sag{from{transform:translateX(40px);opacity:0}}
+@media(max-width:700px){dialog.yan{margin:auto 0 0;width:100vw;height:auto;max-height:92dvh;border-radius:20px 20px 0 0}dialog.yan[open]{animation:alt .35s cubic-bezier(.2,.7,.2,1)}}
+@keyframes alt{from{transform:translateY(60px);opacity:0}}
+.dUst{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:12px 16px;background:var(--yuz);border-bottom:1px solid var(--cizgi)}
+.dUst .bosluk{flex:1}
+.yuvarlak{width:44px;height:44px;border-radius:50%;border:1px solid var(--cizgi);background:var(--yuz);cursor:pointer;display:grid;place-items:center;font-size:18px}
+.dGovde{padding:20px clamp(16px,4vw,32px) 40px}
+.dGovde h2{font-size:clamp(36px,5vw,48px);margin:10px 0 6px}
+.dGovde .m{color:var(--ink2);font-size:15px}
+.dGorsel{margin:18px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--cizgi);background:#fff}
+.dGorsel figcaption{font-size:12.5px;color:#5d5f66;padding:8px 12px;border-top:1px solid #e2e0db}
+.dDug{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.bilgi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--cizgi);border:1px solid var(--cizgi);border-radius:14px;overflow:hidden;margin:22px 0 0}
+.bilgi div{background:var(--yuz);padding:12px 14px}
+.bilgi dt{font-size:12.5px;color:var(--ink2)}.bilgi dd{margin:2px 0 0;font-weight:600}
+.bilgi .tam{grid-column:1/-1}
+dl{margin:0}
+.dBol{margin-top:26px}
+.dBol h3{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 10px;letter-spacing:0}
+.dBol ul{margin:0;padding-left:18px}.dBol li{margin:4px 0}
+.uyari{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--vurgu) 9%,var(--yuz));border-left:3px solid var(--vurgu);font-size:14.5px}
+.belirsiz{color:var(--ink2);font-style:italic}
+.uyeler{display:flex;flex-wrap:wrap;gap:8px}
+.rota{position:fixed;z-index:40;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));max-height:min(70dvh,560px);display:flex;flex-direction:column;background:var(--yuz);border:1px solid var(--cizgi);border-radius:20px;box-shadow:0 24px 60px -20px rgb(0 0 0 / .35);transform:translateY(24px);opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility .3s}
+.rota.acik{transform:none;opacity:1;visibility:visible}
+.rota header{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 18px;border-bottom:1px solid var(--cizgi)}
+.rota header h3{font-size:28px;flex:1}
+.rota ol{list-style:none;margin:0;padding:6px 8px;overflow-y:auto;flex:1}
+.rota li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px}
+.rota li:hover{background:var(--bg)}
+.rota li i{width:10px;height:10px;border-radius:50%;background:var(--kc)}
+.rota li button.ad{border:0;background:none;padding:0;text-align:left;cursor:pointer;min-height:36px}
+.rota li small{display:block;color:var(--ink2);font-size:12.5px}
+.rota .alt{padding:12px 14px 14px;border-top:1px solid var(--cizgi);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rota .alt .top{flex:1 1 100%;font-size:14px;color:var(--ink2)}
+.rotaBos{padding:18px;color:var(--ink2);font-size:14.5px}
+.yuzen{position:fixed;z-index:35;right:16px;bottom:max(16px,env(safe-area-inset-bottom));display:none}
+@media(max-width:700px){.bar .ic{gap:8px;padding-block:8px}.ara{flex:1 1 0;min-height:44px}.ara input::placeholder{font-size:15px}select.sec{flex:0 0 auto;max-width:42%;min-height:44px}.sonuc{display:none}.cip{min-height:36px}.harita{height:min(62vh,520px);border-radius:14px}.hKont{top:8px;right:8px}.ust nav{display:none}.yuzen{display:inline-flex}.ust .listeBtn{display:none}.marka{font-size:21px}.bar{top:60px}.rota{right:0;bottom:0;width:100vw;border-radius:20px 20px 0 0;max-height:80dvh}html{scroll-padding-top:200px}.kart h3{font-size:26px}}
+.ozet{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:15px}
+.ozet span{color:var(--ink2)}.ozet b{font-weight:600;color:var(--ink)}
+.bilgiler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.bilgiler>div{background:#2e2f35;border-radius:16px;padding:20px 22px}
+.bilgiler h3{font-family:var(--sans);font-size:13px;font-weight:600;color:#bdbcc2;margin:0 0 10px}
+.bilgiler dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #45464d;font-size:15px}
+.bilgiler dl div:last-child{border:0}.bilgiler dt{color:#cfced3}.bilgiler dd{margin:0;font-weight:600;text-align:right}
+.bilgiler a{display:block;color:#fff;font-weight:600;font-size:15.5px;padding:6px 0;overflow-wrap:anywhere}
+.bilgiler p{margin:0 0 4px;color:#cfced3;font-size:15px}
+.kuralNot{margin:28px 0 0;padding:16px 20px;border-left:3px solid #f1efea;color:#f1efea;font-size:16px;max-width:80ch}
+.zipBtn{margin:18px 0 6px}
+@media(max-width:860px){.bilgiler{grid-template-columns:minmax(0,1fr)}}
+.bildirim{position:fixed;left:50%;bottom:84px;z-index:60;transform:translate(-50%,20px);background:var(--koyu);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.bildirim.gor{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="ust"><div class="ic">
+  <a class="marka" href="#">IFCO <i>Şubat 2027</i></a>
+  <nav aria-label="Bölümler"><a href="#harita">Harita</a><a href="#alanlar">Alanlar</a><a href="#teklif">Teklif</a><a href="#dosyalar">Dosyalar</a></nav>
+  <button class="listeBtn" type="button" data-rota>Teklif listem <b data-say>0</b></button>
+</div></header>
+
+<main>
+<div class="ic giris">
+  <div class="org">İTKİB FUARCILIK A.Ş. (Organizatör) · Tedarikçi teklif daveti</div>
+  <h1>Özel alanlar ve <em>yerleşim planı</em></h1>
+  <p>Fuardaki özel alanların tasarım, imalat, kurulum ve söküm işleri için teklifinizi bekliyoruz. Planda bir alana dokunun: yeri, ölçüsü, altyapısı ve konsept görseli açılır. Teklif vereceğiniz alanları listenize ekleyip toplam metrekareyi görebilirsiniz.</p>
+  <div class="ozet" id="ozet"></div>
+  <div class="serit" id="serit"></div>
+</div>
+
+<div class="bar" id="bar"><div class="ic">
+  <label class="ara"><span class="gizli" style="position:absolute;left:-9999px">Ara</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="ara" type="search" placeholder="Alan, ÖA no veya salon ara" autocomplete="off">
+    <button type="button" id="araTemizle" aria-label="Aramayı temizle" hidden>✕</button>
+  </label>
+  <select class="sec" id="salonSec" aria-label="Salon"></select>
+  <span class="sonuc" id="sonuc" aria-live="polite"></span>
+</div></div>
+
+<section id="harita"><div class="ic">
+  <div class="bas"><div><h2>Yerleşim planı</h2><p>Tekerlek, iki parmak veya + / − ile yakınlaştırın; sürükleyerek gezinin. Bir alana dokununca kartı açılır.</p></div></div>
+  <div class="harita" id="hv">
+    <div class="hIc" id="hIc"><img id="hImg" src="img/plan.png" alt="Fuar alanının genel planı; özel alanlar renkli işaretli"></div>
+    <div class="ipucu" id="ipucu"></div>
+    <div class="hKont"><button type="button" id="zArt" aria-label="Yakınlaştır">+</button><button type="button" id="zAz" aria-label="Uzaklaştır">−</button><button type="button" id="zSif" aria-label="Tüm planı göster" style="font-size:15px">⤢</button></div>
+  </div>
+  <p class="hNot">Kesin ölçü için ortak plan (Excel) ve teknik çizim (DXF) esas alınır. 1 hücre = 1 m.</p>
+</div></section>
+
+<section id="alanlar" style="padding-top:0"><div class="ic">
+  <div class="bas"><div><h2>Alanlar</h2><p>Her kart bir teklif kalemidir. Ana başlıklar altındaki alanlar ayrı ayrı fiyatlanır.</p></div></div>
+  <div class="kartlar" id="kartlar"></div>
+</div></section>
+
+<section class="koyuBant" id="teklif"><div class="ic">
+  <div class="bas"><div><h2>Nasıl teklif verilir</h2><p id="teklifNot"></p></div></div>
+  <div class="adimlar">
+    <div><b>1</b><h3>Dosyaları indirin</h3><p>Teklif formu, alan föyleri, konsept sunumları, ortak plan ve teknik çizim aşağıda; hepsi tek ZIP olarak da indirilebilir.</p></div>
+    <div><b>2</b><h3>Formu doldurun</h3><p>Her alan için tasarım, imalat, kurulum ve söküm fiyatını formdaki satıra ayrı ayrı yazın.</p></div>
+    <div><b>3</b><h3>Teklifinizi gönderin</h3><p id="gonder"></p></div>
+  </div>
+  <div class="bilgiler">
+    <div><h3>Tarihler</h3><dl id="tarihler"></dl></div>
+    <div><h3>Teklif gönderim adresi</h3><div id="eposta"></div></div>
+    <div><h3>Sorularınız için</h3><div id="soru"></div></div>
+  </div>
+  <p class="kuralNot" id="kural"></p>
+</div></section>
+
+<section id="dosyalar"><div class="ic ikili">
+  <div><h2>Dosyalar</h2><a class="btn d zipBtn" id="zip" download></a><ul class="dosyalar" id="dosyaListe"></ul></div>
+  <div><h2>Güncellemeler</h2><ul class="kurallar" id="guncel"></ul></div>
+</div></section>
+</main>
+
+<footer><div class="ic" id="altBilgi"></div></footer>
+
+<button class="listeBtn yuzen" type="button" data-rota>Teklif listem <b data-say>0</b></button>
+
+<aside class="rota" id="rota" aria-label="Teklif vereceğim alanlar">
+  <header><h3>Teklif vereceğim alanlar</h3><button class="yuvarlak" type="button" id="rotaKapat" aria-label="Listeyi kapat">✕</button></header>
+  <ol id="rotaListe"></ol>
+  <div class="alt"><div class="top" id="rotaTop"></div><button class="btn" type="button" id="rotaHarita">Haritada göster</button><button class="btn" type="button" id="rotaKopya">Listeyi kopyala</button><button class="btn" type="button" id="rotaSil">Temizle</button></div>
+</aside>
+
+<dialog class="yan" id="dlg" aria-labelledby="dBaslik">
+  <div class="dUst"><button class="yuvarlak" type="button" id="dOnc" aria-label="Önceki alan">‹</button><button class="yuvarlak" type="button" id="dSon" aria-label="Sonraki alan">›</button><span class="bosluk"></span><button class="yuvarlak" type="button" id="dKapat" aria-label="Kapat">✕</button></div>
+  <div class="dGovde" id="dGovde"></div>
+</dialog>
+<div class="bildirim" id="bildirim" role="status"></div>
+
+<script>
+{
+const D = specialAreasData, S = siteAyarlari;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dizi = x => (x == null || x === '' ? [] : Array.isArray(x) ? x : [x]).filter(v => v != null && v !== '' && (typeof v !== 'object' || Object.keys(v).length));
+D.forEach(a => { a.plandakiYeri = dizi(a.plandakiYeri); a.konseptResimleri = dizi(a.konseptResimleri); a.uyarilar = dizi(a.uyarilar); });
+const tarihDeger = ad => (dizi(S.tarihler).find(t => t.ad === ad) || {}).deger || 'Belirlenecek';
+const sonGun = () => (dizi(S.guncellemeler)[0] || {}).tarih || '';
+const tr = n => Number(n).toLocaleString('tr-TR');
+const kc = () => 'var(--k-alan)';
+const etiket = a => a.tip === 'baslik' ? 'Ana başlık' : a.teklifKapsamiDisi ? 'Teklif kapsamı dışında' : a.tip === 'yersiz' ? 'Plana yerleştirilemeyen' : a.salon;
+const bul = id => D.find(a => a.id === id);
+const uyeler = a => a.tip === 'baslik' ? D.filter(x => x.anaBaslik === a.ad && x.tip === 'alan') : [];
+const yerleri = a => a.tip === 'baslik' ? uyeler(a).flatMap(u => u.plandakiYeri) : a.plandakiYeri;
+const olcu = a => a.tip === 'yersiz' ? (a.olcuNotu || 'Belirlenecek') : a.en && a.boy ? `${a.en} × ${a.boy} m` : (a.parcalar || '');
+const etiketNo = a => a.tip === 'baslik' ? 'Ana başlık' : a.no;
+const kucuk = a => (a.konseptResimleri[0] || {}).resim || a.kesitResmi;
+const W = S.planGenislik, H = S.planYukseklik;
+const kalem = D.filter(a => a.tip !== 'baslik');
+const planli = D.filter(a => a.tip === 'alan');
+/* sıralama: salona göre, salon içinde ÖA numarasına göre */
+const salonSira = s => { const m = /^(\d+)\./.exec(s || ''); return m ? +m[1] : /^Fuaye/.test(s || '') ? 90 : 99; };
+const noSay = a => a.tip === 'baslik' ? Math.min(...uyeler(a).map(noSay)) : +(String(a.no).replace(/\D/g, '') || 999);
+const UST = D.filter(a => !(a.tip === 'alan' && a.anaBaslik)).sort((x, y) => (x.tip === 'yersiz') - (y.tip === 'yersiz') || (x.tip === 'yersiz' ? 0 : salonSira(x.salon) - salonSira(y.salon)) || noSay(x) - noSay(y));
+const SIRA = UST.flatMap(a => a.tip === 'baslik' ? [a, ...uyeler(a).sort((x, y) => noSay(x) - noSay(y))] : [a]);
+
+/* --- Listem (tarayıcıda saklanır) --- */
+const ANAHTAR = 'ifco-2027-subat-listem';
+let liste = [];
+try { liste = JSON.parse(localStorage.getItem(ANAHTAR) || '[]').filter(bul); } catch (e) { liste = []; }
+const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(liste)); } catch (e) {} };
+const listede = id => liste.includes(id);
+const bildir = t => { const b = document.getElementById('bildirim'); b.textContent = t; b.classList.add('gor'); clearTimeout(bildir.z); bildir.z = setTimeout(() => b.classList.remove('gor'), 1800); };
+const yildiz = on => `<svg viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
+const listeDugme = a => `<button class="btn" type="button" data-liste="${esc(a.id)}" aria-pressed="${listede(a.id)}">${yildiz(listede(a.id))}<span>${listede(a.id) ? 'Listemde' : 'Listeme ekle'}</span></button>`;
+const haritaDugme = a => yerleri(a).length ? `<button class="btn" type="button" data-goster="${esc(a.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Haritada göster</button>` : `<button class="btn" type="button" disabled title="Bu kalem plana yerleştirilerek gösterilemiyor">Planda yeri yok</button>`;
+function listeDegis(id) {
+  const a = bul(id); if (!a) return;
+  liste = listede(id) ? liste.filter(x => x !== id) : [...liste, id];
+  kaydet(); listeCiz();
+  document.querySelectorAll(`[data-liste="${CSS.escape(id)}"]`).forEach(b => b.outerHTML = listeDugme(a));
+  bildir(listede(id) ? `${etiketNo(a)} listenize eklendi` : `${etiketNo(a)} listeden çıkarıldı`);
+}
+function listeCiz() {
+  document.querySelectorAll('[data-say]').forEach(b => b.textContent = liste.length);
+  const ol = document.getElementById('rotaListe');
+  const sec = liste.map(bul);
+  ol.innerHTML = sec.length ? sec.map(a => `<li style="--kc:${kc(a)}"><i></i><button class="ad" type="button" data-ac="${esc(a.id)}"><b>${esc(etiketNo(a))} · ${esc(a.ad)}</b><small>${esc(a.salon)}${a.m2 ? ' · ' + tr(a.m2) + ' m²' : ''}</small></button><button class="yuvarlak" type="button" data-liste="${esc(a.id)}" aria-label="${esc(a.ad)} listeden çıkar">✕</button></li>`).join('')
+    : `<li class="rotaBos" style="display:block">Henüz alan eklemediniz. Kartlardaki <b>Listeme ekle</b> düğmesini kullanın.</li>`;
+  const m2 = sec.reduce((t, a) => t + (a.tip === 'alan' ? (a.m2 || 0) : 0), 0);
+  document.getElementById('rotaTop').textContent = sec.length ? `${sec.length} kalem · planda toplam ${tr(m2)} m²` : '';
+  ['rotaHarita', 'rotaKopya', 'rotaSil'].forEach(i => document.getElementById(i).disabled = !sec.length);
+}
+const rota = document.getElementById('rota');
+document.querySelectorAll('[data-rota]').forEach(b => b.addEventListener('click', () => rota.classList.toggle('acik')));
+document.getElementById('rotaKapat').addEventListener('click', () => rota.classList.remove('acik'));
+document.getElementById('rotaSil').addEventListener('click', () => { liste = []; kaydet(); listeCiz(); kartCiz(); bildir('Liste temizlendi'); });
+document.getElementById('rotaHarita').addEventListener('click', () => { rota.classList.remove('acik'); goster(liste.map(bul)); });
+document.getElementById('rotaKopya').addEventListener('click', async () => {
+  const t = liste.map(bul).map(a => `${etiketNo(a)} – ${a.ad} – ${a.salon} – ${olcu(a)}${a.m2 && a.tip === 'alan' ? ' (' + a.m2 + ' m²)' : ''}`).join('\n');
+  try { await navigator.clipboard.writeText(t); bildir('Liste panoya kopyalandı'); } catch (e) { bildir('Kopyalanamadı'); }
+});
+
+/* --- İstatistik şeridi --- */
+{
+  const m2 = planli.reduce((t, a) => t + (a.m2 || 0), 0);
+  const salonlar = [...new Set(planli.map(a => a.salon))];
+  const dag = salonlar.map(s => [s.replace(' (salon dışı)', ''), planli.filter(a => a.salon === s).reduce((t, a) => t + (a.m2 || 0), 0)]).sort((x, y) => y[1] - x[1]);
+  const mx = Math.max(...dag.map(d => d[1]));
+  document.getElementById('serit').innerHTML = `
+    <div><div class="s" data-sayac="${planli.length}">0</div><div class="e">planda özel alan</div></div>
+    <div><div class="s" data-sayac="${m2}">0</div><div class="e">toplam m²</div></div>
+    <div><div class="s" data-sayac="${kalem.length - planli.length}">0</div><div class="e">plana yerleştirilemeyen ek kalem</div></div>
+    <div><div class="e" style="margin:0">Salonlara göre m²</div><div class="dagilim">${dag.map(d => `<div><span>${esc(d[0])}</span><i style="width:${d[1] / mx * 100}%"></i><span>${tr(d[1])}</span></div>`).join('')}</div></div>`;
+  const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-sayac]').forEach(el => {
+    const hedef = +el.dataset.sayac;
+    if (az) { el.textContent = tr(hedef); return; }
+    const t0 = performance.now();
+    const adim = t => { const p = Math.min(1, (t - t0) / 1100), e = 1 - (1 - p) ** 3; el.textContent = tr(Math.round(hedef * e)); if (p < 1) requestAnimationFrame(adim); };
+    requestAnimationFrame(adim);
+  });
+}
+
+/* --- Süzgeç ve arama --- */
+const durum = { q: '', salon: '' };
+const salonSec = document.getElementById('salonSec');
+const salonlar = [...new Set(planli.map(a => a.salon))].sort((x, y) => salonSira(x) - salonSira(y));
+salonSec.innerHTML = `<option value="">Tüm salonlar</option>` + salonlar.map(s => `<option>${esc(s)}</option>`).join('') + `<option value="yersiz">Plana yerleştirilemeyen</option>`;
+const norm = s => String(s || '').toLocaleLowerCase('tr-TR').replace(/[ıi̇]/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '');
+const eslesir = a => {
+  if (durum.salon === 'yersiz' ? a.tip !== 'yersiz' : durum.salon && a.salon !== durum.salon) return false;
+  if (durum.q) { const h = norm([a.no, a.ad, a.salon, a.anaBaslik, a.aciklama, a.no.replace('Ö', 'O')].join(' ')); return norm(durum.q).split(/\s+/).every(p => h.includes(p)); }
+  return true;
+};
+function kartCiz() {
+  const gor = D.filter(a => a.tip === 'baslik' ? uyeler(a).some(eslesir) || eslesir(a) : eslesir(a));
+  const kart = a => `<article class="kart" style="--kc:${kc(a)}">
+    <button class="g" type="button" data-ac="${esc(a.id)}" aria-label="${esc(a.ad)} ayrıntıları">${kucuk(a) ? `<img src="${esc(kucuk(a))}" alt="" loading="lazy">` : ''}<span class="no">${esc(etiketNo(a))}</span></button>
+    <div class="y">${a.tip === 'alan' ? '' : `<span class="etiket">${esc(etiket(a))}</span>`}
+      <h3 data-ac="${esc(a.id)}">${esc(a.ad)}</h3>
+      <div class="m">${esc([a.tip === 'alan' ? '' : a.salon, olcu(a), a.m2 && a.tip !== 'yersiz' ? tr(a.m2) + ' m²' : ''].filter(Boolean).join(' · '))}</div>
+      ${a.aciklama ? `<p class="a">${esc(a.aciklama)}</p>` : ''}
+      <div class="dugmeler">${haritaDugme(a)}${listeDugme(a)}</div></div></article>`;
+  /* sıra: salon salon (2, 4, 5, 6, 8, Fuaye), salon içinde ÖA no; ana başlık kendi çerçevesinde; plana yerleştirilemeyenler en sonda */
+  const gorId = new Set(gor.map(a => a.id));
+  let onceki = null;
+  const html = UST.filter(a => gorId.has(a.id)).map(a => {
+    const grup = a.tip === 'yersiz' ? 'yersiz' : a.salon;
+    let bas = '';
+    if (grup !== onceki) {
+      onceki = grup;
+      bas = grup === 'yersiz'
+        ? `<div class="ayrac"><h3>Plana yerleştirilemeyen kalemler</h3><span class="m">Yerleri ve ölçüleri karttaki açıklamaya göre belirlenir.</span></div>`
+        : (() => { const s = planli.filter(x => x.salon === grup); return `<div class="ayrac"><h3>${esc(grup.replace(' (salon dışı)', ''))}</h3><span class="m">${s.length} alan · ${tr(s.reduce((t, x) => t + (x.m2 || 0), 0))} m²</span></div>`; })();
+    }
+    if (a.tip === 'baslik') {
+      const u = uyeler(a), uy = u.filter(eslesir);
+      return bas + `<div class="grupKutu"><div class="grupBas"><span class="etiket">Ana başlık</span><h3>${esc(a.ad)}</h3><span class="m">${u.length} alan · ${tr(a.m2)} m²</span><button type="button" data-ac="${esc(a.id)}">Ana başlığın planı ve konsepti</button></div><div class="kartlar">${(uy.length ? uy : u).map(kart).join('')}</div></div>`;
+    }
+    return bas + kart(a);
+  }).join('');
+  document.getElementById('kartlar').innerHTML = html || `<div class="bos">Aramanıza uyan alan yok. <button class="btn" type="button" id="sifirla" style="margin-left:8px">Süzgeçleri temizle</button></div>`;
+  const n = gor.filter(a => a.tip !== 'baslik').length;
+  document.getElementById('sonuc').textContent = `${n} / ${kalem.length} kalem`;
+  document.querySelectorAll('.hs').forEach(b => b.classList.toggle('soluk', !eslesir(bul(b.dataset.id))));
+}
+const ara = document.getElementById('ara'), araT = document.getElementById('araTemizle');
+ara.addEventListener('input', () => { durum.q = ara.value.trim(); araT.hidden = !ara.value; kartCiz(); });
+araT.addEventListener('click', () => { ara.value = ''; durum.q = ''; araT.hidden = true; kartCiz(); ara.focus(); });
+salonSec.addEventListener('change', () => { durum.salon = salonSec.value; kartCiz(); });
+function sifirla() { ara.value = ''; araT.hidden = true; salonSec.value = ''; Object.assign(durum, { q: '', salon: '' }); kartCiz(); }
+
+/* --- Harita: yakınlaştır / kaydır --- */
+const hv = document.getElementById('hv'), hIc = document.getElementById('hIc'), ip = document.getElementById('ipucu');
+const PX = 4, PW = W * PX, PH = H * PX;
+hIc.style.width = PW + 'px'; hIc.style.height = PH + 'px';
+hIc.insertAdjacentHTML('beforeend', planli.flatMap(a => a.plandakiYeri.map(p => `<button class="hs" type="button" data-id="${esc(a.id)}" aria-label="${esc(a.no + ' ' + a.ad)}" style="--kc:${kc(a)};left:${p.X / W * 100}%;top:${p.Y / H * 100}%;width:${p.w / W * 100}%;height:${p.h / H * 100}%"></button>`)).join(''));
+let z = { s: 1, x: 0, y: 0 }, taban = 1;
+const sinir = () => {
+  const vw = hv.clientWidth, vh = hv.clientHeight, w = PW * z.s, h = PH * z.s;
+  z.x = w <= vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, z.x));
+  z.y = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, z.y));
+};
+const uygula = (yumusak) => { sinir(); hIc.classList.toggle('yumusak', !!yumusak); hIc.style.transform = `translate(${z.x}px,${z.y}px) scale(${z.s})`; };
+const sigdir = (yumusak) => { taban = Math.min(hv.clientWidth / PW, hv.clientHeight / PH); z.s = taban; uygula(yumusak); };
+/* dar ekranda plan küçük kalmasın: başlangıçta yüksekliği dolduracak kadar yakın aç */
+const ilkAc = () => { sigdir(); if (hv.clientWidth < 700) { const s = Math.min(hv.clientHeight / PH, taban * 2.2); yakinlas(s / z.s, hv.clientWidth / 2, hv.clientHeight / 2); } };
+const yakinlas = (k, cx, cy, yumusak) => {
+  const s = Math.min(taban * 10, Math.max(taban, z.s * k)), r = s / z.s;
+  z.x = cx - (cx - z.x) * r; z.y = cy - (cy - z.y) * r; z.s = s; uygula(yumusak);
+};
+const odak = (kutu, yumusak) => {
+  const vw = hv.clientWidth, vh = hv.clientHeight, pad = 60;
+  const s = Math.min(taban * 8, Math.max(taban, Math.min((vw - pad) / (kutu.w * PX), (vh - pad) / (kutu.h * PX))));
+  z.s = s; z.x = vw / 2 - (kutu.x + kutu.w / 2) * PX * s; z.y = vh / 2 - (kutu.y + kutu.h / 2) * PX * s; uygula(yumusak);
+};
+new ResizeObserver(() => { const eski = taban; taban = Math.min(hv.clientWidth / PW, hv.clientHeight / PH); if (z.s <= eski + 1e-6) z.s = taban; else z.s = Math.max(z.s, taban); uygula(); }).observe(hv);
+ilkAc();
+document.getElementById('zArt').addEventListener('click', () => yakinlas(1.6, hv.clientWidth / 2, hv.clientHeight / 2, true));
+document.getElementById('zAz').addEventListener('click', () => yakinlas(1 / 1.6, hv.clientWidth / 2, hv.clientHeight / 2, true));
+document.getElementById('zSif').addEventListener('click', () => sigdir(true));
+hv.addEventListener('wheel', e => { e.preventDefault(); const r = hv.getBoundingClientRect(); yakinlas(Math.exp(-e.deltaY * 0.0018), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+const parmak = new Map(); let surukle = null, suruklendi = false, kenar = null;
+hv.addEventListener('pointerdown', e => {
+  if (e.target.closest('.hKont')) return;
+  parmak.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (parmak.size === 1) { surukle = { x: e.clientX, y: e.clientY, zx: z.x, zy: z.y }; suruklendi = false; }
+  if (parmak.size === 2) { const [a, b] = [...parmak.values()]; kenar = { d: Math.hypot(a.x - b.x, a.y - b.y), s: z.s }; }
+});
+hv.addEventListener('pointermove', e => {
+  if (!parmak.has(e.pointerId)) { const b = e.target.closest('.hs'); ipGoster(b); return; }
+  parmak.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const r = hv.getBoundingClientRect();
+  if (parmak.size === 2 && kenar) {
+    const [a, b] = [...parmak.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+    suruklendi = true; yakinlas((kenar.s * d / kenar.d) / z.s, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+  } else if (surukle) {
+    const dx = e.clientX - surukle.x, dy = e.clientY - surukle.y;
+    if (!suruklendi && Math.hypot(dx, dy) > 5) { suruklendi = true; hv.classList.add('tut'); try { hv.setPointerCapture(e.pointerId); } catch (_) {} ipGoster(null); }
+    if (suruklendi) { z.x = surukle.zx + dx; z.y = surukle.zy + dy; uygula(); }
+  }
+});
+const birak = e => { parmak.delete(e.pointerId); if (parmak.size < 2) kenar = null; if (!parmak.size) { surukle = null; hv.classList.remove('tut'); } else { const [p] = [...parmak.values()]; surukle = { x: p.x, y: p.y, zx: z.x, zy: z.y }; } };
+hv.addEventListener('pointerup', birak); hv.addEventListener('pointercancel', birak);
+hv.addEventListener('pointerleave', () => ipGoster(null));
+hv.addEventListener('click', e => { if (suruklendi) { suruklendi = false; return; } const b = e.target.closest('.hs'); if (b) ac(b.dataset.id); });
+function ipGoster(b) {
+  hIc.querySelectorAll('.hs.on').forEach(x => x.classList.remove('on'));
+  if (!b) { ip.style.display = 'none'; return; }
+  const a = bul(b.dataset.id); hIc.querySelectorAll(`.hs[data-id="${CSS.escape(a.id)}"]`).forEach(x => x.classList.add('on'));
+  const r = b.getBoundingClientRect(), v = hv.getBoundingClientRect();
+  ip.textContent = `${a.no} · ${a.ad}`; ip.style.left = (r.left + r.width / 2 - v.left) + 'px'; ip.style.top = (r.top - v.top) + 'px'; ip.style.display = 'block';
+}
+function goster(alanlar) {
+  const pr = alanlar.flatMap(yerleri); if (!pr.length) return;
+  const x0 = Math.min(...pr.map(p => p.X)), y0 = Math.min(...pr.map(p => p.Y)), x1 = Math.max(...pr.map(p => p.X + p.w)), y1 = Math.max(...pr.map(p => p.Y + p.h));
+  if (dlg.open) dlg.close();
+  document.getElementById('harita').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  odak({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, true);
+  const idler = new Set(alanlar.flatMap(a => a.tip === 'baslik' ? uyeler(a).map(u => u.id) : [a.id]));
+  hIc.querySelectorAll('.hs').forEach(b => { b.classList.remove('parla'); if (idler.has(b.dataset.id)) { void b.offsetWidth; b.classList.add('parla'); } });
+}
+
+/* --- Alan ayrıntısı --- */
+const dlg = document.getElementById('dlg'), dGovde = document.getElementById('dGovde');
+let acikId = null;
+function ac(id, hashYok) {
+  const a = bul(id); if (!a) return; acikId = id;
+  const u = uyeler(a);
+  const bilgi = [['Konum', a.salon + (a.konumHucre ? ` · plan hücresi ${a.konumHucre}` : '')], ['Ölçü', olcu(a) || '—'], ['Alan', a.m2 && a.tip !== 'yersiz' ? tr(a.m2) + ' m²' : '—']];
+  if (a.tip === 'yersiz') bilgi.push(['Durum', a.durum]);
+  const ozellik = [];
+  if (a.tip === 'baslik') ozellik.push(`${u.length} alan, toplam ${tr(a.m2)} m²; her alan ayrı teklif kalemidir`);
+  if (a.tip === 'alan' && a.plandakiYeri.length > 1) ozellik.push(`${a.plandakiYeri.length} parçadan oluşur: ${a.parcalar}`);
+  if (a.altyapiIcinde) ozellik.push(`Alanın içinde: ${a.altyapiIcinde}`);
+  if (a.tip !== 'yersiz') ozellik.push(`1 m çevresinde: ${a.altyapiCevresi || 'altyapı yok'}`);
+  if (a.bitisikStantlar) ozellik.push(`Bitişik stantlar: ${a.bitisikStantlar}`);
+  a.konseptResimleri.forEach(k => ozellik.push(`Konsept: ${k.ad}`));
+  if (a.teklifKapsamiDisi) ozellik.unshift('Teklif kapsamı dışındadır; fiyat verilmez. Konsept bütünlüğünü göstermek için yer alır.');
+  dGovde.innerHTML = `<div style="--kc:${kc(a)}"><span class="etiket">${esc(a.tip === 'baslik' ? 'Ana başlık' : a.no)}</span></div>
+    <h2 id="dBaslik">${esc(a.ad)}</h2>
+    <div class="m">${esc(a.anaBaslik && a.tip === 'alan' ? a.anaBaslik + ' · ' : '')}${esc(a.salon)}</div>
+    ${a.aciklama ? `<p style="font-size:17px;margin:14px 0 0">${esc(a.aciklama)}</p>` : ''}
+    <div class="dDug">${haritaDugme(a)}${listeDugme(a)}${a.foySayfa ? `<a class="btn" href="${esc(S.foyDosyasi)}#page=${esc(a.foySayfa)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>Föyü aç (s.${esc(a.foySayfa)})</a>` : ''}</div>
+    <dl class="bilgi">${bilgi.map((b, i) => `<div${bilgi.length % 2 && i === bilgi.length - 1 ? ' class="tam"' : ''}><dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd></div>`).join('')}</dl>
+    ${a.uyarilar.map(t => `<div class="uyari">${esc(t)}</div>`).join('')}
+    ${u.length ? `<div class="dBol"><h3>Bu başlıktaki alanlar</h3><div class="uyeler">${u.map(x => `<button class="btn" type="button" data-ac="${esc(x.id)}">${esc(x.no)} · ${esc(x.ad)}</button>`).join('')}</div></div>` : ''}
+    <div class="dBol"><h3>Öne çıkanlar ve teknik bilgiler</h3><ul>${ozellik.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+    ${a.kesitResmi ? `<figure class="dGorsel"><img src="${esc(a.kesitResmi)}" alt="${esc(a.ad)} plan kesiti; alan kırmızı çerçeveli"><figcaption>Plan kesiti · kırmızı çerçeve alanın sınırıdır</figcaption></figure>` : ''}
+    ${a.konseptResimleri.map(k => `<figure class="dGorsel"><img src="${esc(k.resim)}" alt="Konsept görseli: ${esc(k.ad)}" loading="lazy"><figcaption>${esc(k.ad)}</figcaption></figure>`).join('')}`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  if (!hashYok && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+}
+const kapat = () => dlg.close();
+dlg.addEventListener('close', () => { acikId = null; if (/^#(oa|grup)-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+dlg.addEventListener('click', e => { if (e.target === dlg) kapat(); });
+document.getElementById('dKapat').addEventListener('click', kapat);
+const kom = d => { const i = SIRA.findIndex(a => a.id === acikId); ac(SIRA[(i + d + SIRA.length) % SIRA.length].id); };
+document.getElementById('dOnc').addEventListener('click', () => kom(-1));
+document.getElementById('dSon').addEventListener('click', () => kom(1));
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') kom(-1); if (e.key === 'ArrowRight') kom(1); });
+
+/* --- Ortak tıklamalar --- */
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-liste]'); if (l) { listeDegis(l.dataset.liste); return; }
+  const g = e.target.closest('[data-goster]'); if (g) { goster([bul(g.dataset.goster)]); return; }
+  const o = e.target.closest('[data-ac]'); if (o) { ac(o.dataset.ac); return; }
+  if (e.target.id === 'sifirla') sifirla();
+});
+const hashAc = () => { const h = location.hash.slice(1); if (bul(h)) ac(h, true); };
+addEventListener('hashchange', hashAc);
+
+/* --- Teklif, kurallar, dosyalar --- */
+const epostalar = dizi(S.teklifEposta);
+document.getElementById('teklifNot').textContent = `Son teklif tarihi: ${tarihDeger('Son teklif tarihi')}. Para birimi ve KDV teklif formunun başındadır.`;
+document.getElementById('gonder').textContent = `Doldurduğunuz formu ve tasarım dosyalarınızı ${epostalar.join(' ve ')} adreslerine e-postayla gönderin.`;
+document.getElementById('tarihler').innerHTML = dizi(S.tarihler).map(t => `<div><dt>${esc(t.ad)}</dt><dd>${esc(t.deger)}</dd></div>`).join('');
+document.getElementById('eposta').innerHTML = epostalar.map(e => `<a href="mailto:${esc(e)}">${esc(e)}</a>`).join('');
+document.getElementById('soru').innerHTML = `<p>${esc(S.soruKisi)}</p><a href="tel:${esc(String(S.soruTelefon).replace(/\s/g, ''))}">${esc(S.soruTelefon)}</a>`;
+document.getElementById('kural').textContent = S.kural;
+document.getElementById('ozet').innerHTML = [['Fuar', tarihDeger('Fuar')], ['Alana giriş', tarihDeger('Kurulum için alana giriş')], ['Son teklif', tarihDeger('Son teklif tarihi')]].map(x => `<div><span>${esc(x[0])}:</span> <b>${esc(x[1])}</b></div>`).join('');
+document.getElementById('dosyaListe').innerHTML = dizi(S.dosyalar).map(f => `<li><a href="${esc(f.src)}" download><b>${esc(f.ad)}</b><small>${esc(f.not)}</small><span>${esc(f.boyut)} ↓</span></a></li>`).join('');
+const zip = document.getElementById('zip'); zip.href = S.tumDosyalar.src; zip.textContent = `Tüm dosyaları indir (ZIP · ${S.tumDosyalar.boyut})`;
+document.getElementById('guncel').innerHTML = dizi(S.guncellemeler).map(g => `<li><b>${esc(g.tarih)}:</b> ${esc(g.not)}</li>`).join('');
+document.getElementById('altBilgi').innerHTML = `İTKİB FUARCILIK A.Ş. (Organizatör) · IFCO Şubat 2027 özel alanlar teklif sayfası · Son güncelleme ${esc(sonGun())}<br>Bu sayfadaki plan, görsel ve dosyalar yalnız teklif hazırlamak için paylaşılmıştır; üçüncü kişilerle paylaşılmaz.`;
+
+kartCiz(); listeCiz(); hashAc();
+}
+</script>
+</body>
+</html>
