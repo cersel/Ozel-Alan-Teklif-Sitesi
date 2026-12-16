@@ -51,12 +51,12 @@ const specialAreasData = [
     konumHucre: "AH209",
     en: null,
     boy: null,
-    parcalar: "PHOTOBOOTH 6×7 m; GÖRSEL BASKI KAPAMA 5×1 m; GÖRSEL BASKI KAPAMA 19×6 m",
+    parcalar: "PHOTOBOOTH 6×7 m; DÜZ DUVAR KAPAMA 24 m uzunluk",
     m2: 42,
-    olcuNotu: "Photobooth 42 m² (6×7 m) + görsel baskı kapama 5×1 m ve 19×6 m",
-    aciklama: "Arkası L şeklinde kapatılan photobooth alanı. Photobooth 42 m² (planda 6×7 m parça); kalan kısımlar (5×1 m ve 19×6 m) görsel baskıyla kapatılır.",
+    olcuNotu: "Photobooth 42 m² (6×7 m) + düz ahşap duvar kapama, 24 m uzunluk (alan değil)",
+    aciklama: "Photobooth 42 m² (planda 6×7 m). Yanındaki kısım alan değildir: photobooth'tan başlayan 24 m uzunluğunda, dümdüz bir ahşap duvar kapamadır (planda 1 m kalınlıkta çizgi olarak gösterildi).",
     altyapiIcinde: "",
-    altyapiCevresi: "kolon, menfez, duvar",
+    altyapiCevresi: "kolon, duvar",
     bitisikStantlar: "",
     uyarilar: [],
     teklifKapsamiDisi: false,
@@ -64,7 +64,7 @@ const specialAreasData = [
     foySayfa: 5,
     kesitResmi: "img/kesit/oa-02.jpg",
     konseptResimleri: [{"resim":"img/konsept/a-04.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.4"}],
-    plandakiYeri: [{"X":32,"Y":207,"w":6,"h":7},{"X":38,"Y":214,"w":5,"h":1},{"X":43,"Y":214,"w":19,"h":6}]
+    plandakiYeri: [{"X":38,"Y":214,"w":24,"h":1},{"X":32,"Y":207,"w":6,"h":7}]
   },
   {
     id: "grup-street-fashion",
@@ -329,7 +329,7 @@ const specialAreasData = [
     parcalar: "",
     m2: 9,
     olcuNotu: "",
-    aciklama: "2. Salon giriş kapısındaki kolona kurulacak mini trend alanı; en fazla 3×3 m.",
+    aciklama: "2. Salon giriş kapısındaki kolonun önüne kurulacak mini trend alanı; en fazla 3×3 m.",
     altyapiIcinde: "",
     altyapiCevresi: "",
     bitisikStantlar: "",
@@ -648,23 +648,23 @@ const specialAreasData = [
     tip: "alan",
     anaBaslik: "",
     salon: "Fuaye (salon dışı)",
-    konumHucre: "GK185",
-    en: 11,
-    boy: 9,
+    konumHucre: "GM186",
+    en: null,
+    boy: null,
     parcalar: "",
-    m2: 99,
-    olcuNotu: "",
-    aciklama: "",
-    altyapiIcinde: "duvar (1 m²)",
-    altyapiCevresi: "duvar",
+    m2: 38.5,
+    olcuNotu: "Daire, çap yaklaşık 7 m (yaklaşık 38,5 m²)",
+    aciklama: "Dairesel karşılama alanı; çapı yaklaşık 7 m (yaklaşık 38,5 m²). Planda 7×7 m karenin içine çizilmiş daire olarak gösterildi.",
+    altyapiIcinde: "",
+    altyapiCevresi: "",
     bitisikStantlar: "",
-    uyarilar: ["Alanın kenarı plandaki duvar çizgisine biniyor; uygulama ölçüsü yerinde kontrol edilmeli."],
+    uyarilar: [],
     teklifKapsamiDisi: false,
     durum: "",
     foySayfa: 29,
     kesitResmi: "img/kesit/oa-33.jpg",
     konseptResimleri: [{"resim":"img/konsept/a-14.jpg","ad":"İFCO Alan Yerleşimi (Revize 08.12.2026), s.14"}],
-    plandakiYeri: [{"X":191,"Y":183,"w":11,"h":9}]
+    plandakiYeri: [{"X":193,"Y":184,"w":7,"h":7,"daire":true}]
   },
   {
     id: "oa-34",
@@ -792,7 +792,7 @@ const specialAreasData = [
     plandakiYeri: []
   }
 ];
-const siteAyarlari = {"planGenislik":387,"planYukseklik":231,"dosyalar":[{"src":"dosyalar/01-ozel-alanlar-teklif-formu.xlsx","ad":"Teklif formu","not":"Fiyatlar bu forma yazılır · Excel","boyut":"18 KB"},{"src":"dosyalar/02-ozel-alan-foyleri.pdf","ad":"Alan föyleri","not":"Plan kesiti, ölçü ve altyapı · PDF","boyut":"8,3 MB"},{"src":"dosyalar/03-ifco-alan-yerlesimi-revize-08-12-2026.pdf","ad":"İFCO Alan Yerleşimi – Revize 08.12.2026","not":"Konsept görselleri · PDF","boyut":"6,4 MB"},{"src":"dosyalar/04-ifco-street-fashion-sunumu-revize-03-12-2026.pdf","ad":"IFCO Street Fashion Sunumu","not":"Street Fashion konsepti · PDF","boyut":"4,0 MB"},{"src":"dosyalar/05-ifco-2027-subat-ortak-plan.xlsx","ad":"IFCO 2027 Şubat ortak plan","not":"1 hücre = 1 m · Excel","boyut":"322 KB"},{"src":"dosyalar/06-ifm-teknik-cizim-2026-12-14.dxf","ad":"İFM teknik çizimi","not":"14.12.2026 · DXF","boyut":"416 KB"}],"tumDosyalar":{"src":"dosyalar/ifco-2027-subat-ozel-alanlar-teklif-paketi.zip","boyut":"15,6 MB"},"foyDosyasi":"dosyalar/02-ozel-alan-foyleri.pdf","kural":"Kurulum, söküm ve alan kullanımında İFM (İstanbul Fuar Merkezi) kuralları geçerlidir. Bu kuralları öğrenmek ve uymak tedarikçinin sorumluluğundadır.","tarihler":[{"ad":"Fuar","deger":"3-6 Şubat 2027"},{"ad":"Kurulum için alana giriş","deger":"30 veya 31 Ocak 2027"},{"ad":"Söküm","deger":"Fuar bitiminde başlar, en geç 7 Şubat 2027 Pazar 09.00'da biter"},{"ad":"Son teklif tarihi","deger":"25.12.2026"}],"teklifEposta":["fatih.cersel@itkib.org.tr","emirhan.yuksel@itkib.org.tr"],"soruKisi":"Fatih Cersel","soruTelefon":"0554 147 19 73","guncellemeler":[{"tarih":"16.12.2026","not":"Alan açıklamaları eklendi. Street Fashion alanının adları güncellendi: Street Fashion Tag (ÖA-05), Trend Board (ÖA-08), Workshop Area (ÖA-09), Street Kafe (ÖA-10). ÖA-02 photobooth 42 m² oldu; ÖA-15 Defile alanı teklif kapsamı dışına alındı."},{"tarih":"16.12.2026","not":"Son teklif tarihi (25.12.2026), söküm zamanı, para birimi (TL) ve KDV (hariç) eklendi."},{"tarih":"16.12.2026","not":"Teklif formu sadeleştirildi: her alan için yalnız toplam fiyat ve m² başına birim fiyat istenir. Toplam fiyat tasarım, imalat, nakliye, kurulum, söküm ve ekipmanı kapsar."},{"tarih":"15.12.2026","not":"İlk yayın."}]};
+const siteAyarlari = {"planGenislik":387,"planYukseklik":231,"dosyalar":[{"src":"dosyalar/01-ozel-alanlar-teklif-formu.xlsx","ad":"Teklif formu","not":"Fiyatlar bu forma yazılır · Excel","boyut":"18 KB"},{"src":"dosyalar/02-ozel-alan-foyleri.pdf","ad":"Alan föyleri","not":"Plan kesiti, ölçü ve altyapı · PDF","boyut":"8,3 MB"},{"src":"dosyalar/03-ifco-alan-yerlesimi-revize-08-12-2026.pdf","ad":"İFCO Alan Yerleşimi – Revize 08.12.2026","not":"Konsept görselleri · PDF","boyut":"6,4 MB"},{"src":"dosyalar/04-ifco-street-fashion-sunumu-revize-03-12-2026.pdf","ad":"IFCO Street Fashion Sunumu","not":"Street Fashion konsepti · PDF","boyut":"4,0 MB"},{"src":"dosyalar/05-ifco-2027-subat-ortak-plan.xlsx","ad":"IFCO 2027 Şubat ortak plan","not":"1 hücre = 1 m · Excel","boyut":"324 KB"},{"src":"dosyalar/06-ifm-teknik-cizim-2026-12-14.dxf","ad":"İFM teknik çizimi","not":"14.12.2026 · DXF","boyut":"416 KB"}],"tumDosyalar":{"src":"dosyalar/ifco-2027-subat-ozel-alanlar-teklif-paketi.zip","boyut":"15,6 MB"},"foyDosyasi":"dosyalar/02-ozel-alan-foyleri.pdf","kural":"Kurulum, söküm ve alan kullanımında İFM (İstanbul Fuar Merkezi) kuralları geçerlidir. Bu kuralları öğrenmek ve uymak tedarikçinin sorumluluğundadır.","tarihler":[{"ad":"Fuar","deger":"3-6 Şubat 2027"},{"ad":"Kurulum için alana giriş","deger":"30 veya 31 Ocak 2027"},{"ad":"Söküm","deger":"Fuar bitiminde başlar, en geç 7 Şubat 2027 Pazar 09.00'da biter"},{"ad":"Son teklif tarihi","deger":"25.12.2026"}],"teklifEposta":["fatih.cersel@itkib.org.tr","emirhan.yuksel@itkib.org.tr"],"soruKisi":"Fatih Cersel","soruTelefon":"0554 147 19 73","guncellemeler":[{"tarih":"16.12.2026","not":"ÖA-02: photobooth yanındaki iki kapama parçası, 24 m uzunluğunda tek bir düz ahşap duvar olarak gösterildi (alan değil). ÖA-13: kolonun önüne kurulacak. ÖA-33 Welcoming: çapı yaklaşık 7 m daire, yaklaşık 38,5 m²."},{"tarih":"16.12.2026","not":"Alan açıklamaları eklendi. Street Fashion alanının adları güncellendi: Street Fashion Tag (ÖA-05), Trend Board (ÖA-08), Workshop Area (ÖA-09), Street Kafe (ÖA-10). ÖA-02 photobooth 42 m² oldu; ÖA-15 Defile alanı teklif kapsamı dışına alındı."},{"tarih":"16.12.2026","not":"Son teklif tarihi (25.12.2026), söküm zamanı, para birimi (TL) ve KDV (hariç) eklendi."},{"tarih":"16.12.2026","not":"Teklif formu sadeleştirildi: her alan için yalnız toplam fiyat ve m² başına birim fiyat istenir. Toplam fiyat tasarım, imalat, nakliye, kurulum, söküm ve ekipmanı kapsar."},{"tarih":"15.12.2026","not":"İlk yayın."}]};
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1117,7 +1117,7 @@ document.getElementById('rotaKapat').addEventListener('click', () => rota.classL
 document.getElementById('rotaSil').addEventListener('click', () => { liste = []; kaydet(); listeCiz(); kartCiz(); bildir('Liste temizlendi'); });
 document.getElementById('rotaHarita').addEventListener('click', () => { rota.classList.remove('acik'); goster(liste.map(bul)); });
 document.getElementById('rotaKopya').addEventListener('click', async () => {
-  const t = liste.map(bul).map(a => `${etiketNo(a)} – ${a.ad} – ${a.salon} – ${olcu(a)}${a.m2 && a.tip === 'alan' ? ' (' + a.m2 + ' m²)' : ''}`).join('\n');
+  const t = liste.map(bul).map(a => `${etiketNo(a)} – ${a.ad} – ${a.salon} – ${olcu(a)}${a.m2 && a.tip === 'alan' ? ' (' + tr(a.m2) + ' m²)' : ''}`).join('\n');
   try { await navigator.clipboard.writeText(t); bildir('Liste panoya kopyalandı'); } catch (e) { bildir('Kopyalanamadı'); }
 });
 
@@ -1137,7 +1137,7 @@ document.getElementById('rotaKopya').addEventListener('click', async () => {
     const hedef = +el.dataset.sayac;
     if (az) { el.textContent = tr(hedef); return; }
     const t0 = performance.now();
-    const adim = t => { const p = Math.min(1, (t - t0) / 1100), e = 1 - (1 - p) ** 3; el.textContent = tr(Math.round(hedef * e)); if (p < 1) requestAnimationFrame(adim); };
+    const adim = t => { const p = Math.min(1, (t - t0) / 1100), e = 1 - (1 - p) ** 3; el.textContent = tr(p < 1 ? Math.round(hedef * e) : hedef); if (p < 1) requestAnimationFrame(adim); };
     requestAnimationFrame(adim);
   });
 }
@@ -1195,7 +1195,7 @@ function sifirla() { ara.value = ''; araT.hidden = true; salonSec.value = ''; Ob
 const hv = document.getElementById('hv'), hIc = document.getElementById('hIc'), ip = document.getElementById('ipucu');
 const PX = 4, PW = W * PX, PH = H * PX;
 hIc.style.width = PW + 'px'; hIc.style.height = PH + 'px';
-hIc.insertAdjacentHTML('beforeend', planli.flatMap(a => a.plandakiYeri.map(p => `<button class="hs" type="button" data-id="${esc(a.id)}" aria-label="${esc(a.no + ' ' + a.ad)}" style="--kc:${kc(a)};left:${p.X / W * 100}%;top:${p.Y / H * 100}%;width:${p.w / W * 100}%;height:${p.h / H * 100}%"></button>`)).join(''));
+hIc.insertAdjacentHTML('beforeend', planli.flatMap(a => a.plandakiYeri.map(p => `<button class="hs" type="button" data-id="${esc(a.id)}" aria-label="${esc(a.no + ' ' + a.ad)}" style="--kc:${kc(a)};left:${p.X / W * 100}%;top:${p.Y / H * 100}%;width:${p.w / W * 100}%;height:${p.h / H * 100}%${p.daire ? ';border-radius:50%' : ''}"></button>`)).join(''));
 let z = { s: 1, x: 0, y: 0 }, taban = 1;
 const sinir = () => {
   const vw = hv.clientWidth, vh = hv.clientHeight, w = PW * z.s, h = PH * z.s;
